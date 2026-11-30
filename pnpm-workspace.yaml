@@ -3,3 +3,6 @@ allowBuilds:
   lefthook: true
 
 autoDedupe: true
+
+lockfile:
+  includeResolutionSettings: true
