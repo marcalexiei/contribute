@@ -28,7 +28,6 @@ updates:
           - '@marcalexiei/prettier-config'
           - 'cspell'
           - 'lefthook'
-          - 'markdownlint'
           - 'markdownlint-cli'
           - 'prettier'
 
