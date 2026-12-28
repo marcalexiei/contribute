@@ -38,4 +38,4 @@ updates:
         patterns:
           - 'vitepress'
     cooldown:
-      default-days: 7
+      default-days: 2 # zizmor: ignore[dependabot-cooldown] as pnpm's `minimumReleaseAge`
