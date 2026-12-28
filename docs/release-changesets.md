@@ -9,6 +9,9 @@ It runs automatically when the CI workflow completes on the `main` branch.
 > When changeset files are present, a PR titled `chore: release` will be opened.\
 > Merging it will trigger the release process, automatically publishing a new version.
 
+Some repositories stage the new version instead, and a maintainer approves it on npm:
+see [Staged publishing](./release-npm-staged-publishing.md).
+
 ### Authentication
 
 - Uses a GitHub App for authentication

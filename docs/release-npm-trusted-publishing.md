@@ -12,21 +12,6 @@ As a result, an `NPM_TOKEN` is not required and is not stored in the repository 
 
 ---
 
-> [!WARNING]
-> To avoid 404 errors while publishing,
-> be sure to set an explicit registry URL:
->
-> ```yml
-> - name: Setup Node.js (via .nvmrc)
->   uses: actions/setup-node@v6
->   with:
->     node-version-file: '.nvmrc'
->     cache: 'pnpm'
->     registry-url: 'https://registry.npmjs.org'
-> ```
-
----
-
 > [!CAUTION]
 > Before publishing, ensure that Trusted Publishing is enabled in npm package settings.\
 > This is a critical security feature that must be configured for successful publishing.
