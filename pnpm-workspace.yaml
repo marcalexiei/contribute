@@ -1,8 +1,29 @@
 allowBuilds:
-  esbuild: true
+  # postinstall places the platform binary; without it `pnpm exec` fails
   lefthook: true
+permissions:
+  unused: prune # covers `allowBuilds` too
+  rules: {}
 
+# Reject a version with weaker publish trust evidence than an earlier one.
+trustPolicy: no-downgrade
+trustPolicyExcludePrune: true
+
+# Deliberately stricter than pnpm's 1440 default (2 days vs 1)
+minimumReleaseAge: 2880
+# The cooling-off period buys nothing against our own packages.
+minimumReleaseAgeExclude:
+  - '@marcalexiei/*'
+minimumReleaseAgeExcludePrune: true
+
+# Fail on unmet peers and on a Node version outside `engines`, instead of warning
+strictPeerDependencies: true
+engineStrict: true
+
+saveExact: true
+
+# Keep the lockfile deduped on every install, without a separate `pnpm dedupe`
 autoDedupe: true
-
+# Without it, a non-frozen install cannot tell the lockfile was deduped, and resolves it again.
 lockfile:
   includeResolutionSettings: true
