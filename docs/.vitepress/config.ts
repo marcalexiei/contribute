@@ -35,24 +35,30 @@ export default defineConfig({
       },
       {
         text: 'Environment setup',
-        items: [{ text: 'PNPM and NVM Setup', link: '/setup-pnpm-nvm' }],
+        items: [{ text: 'pnpm and nvm setup', link: '/setup-pnpm-nvm' }],
       },
       {
         text: 'Release',
         items: [
           { text: 'Changesets', link: '/release-changesets' },
           {
-            text: 'NPM Trusted publishing',
+            text: 'Trusted publishing',
             link: '/release-npm-trusted-publishing',
           },
           {
-            text: 'NPM Staged publishing',
+            text: 'Staged publishing',
             link: '/release-npm-staged-publishing',
           },
         ],
       },
       { text: 'Attributions', link: '/attributions' },
     ],
+
+    search: { provider: 'local' },
+
+    editLink: {
+      pattern: 'https://github.com/marcalexiei/contribute/edit/main/docs/:path',
+    },
 
     socialLinks: [{ icon: 'github', link: 'https://github.com/marcalexiei/contribute' }],
   },

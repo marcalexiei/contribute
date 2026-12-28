@@ -1,25 +1,15 @@
 # Trusted publishing
 
-This package uses Trusted Publishing, which securely handles authentication.\
-As a result, an `NPM_TOKEN` is not required and is not stored in the repository secrets.
+Packages are published with [Trusted Publishing](https://docs.npmjs.com/trusted-publishers),
+so the repository needs no `NPM_TOKEN`.
 
-> [!IMPORTANT]
-> Ensure you have an `npm` version `>= 11.5.0` \
-> Refs:
->
-> - <https://github.com/npm/cli/releases/tag/v11.5.0>
-> - <https://github.com/npm/cli/pull/8336>
+It requires:
 
----
+- `npm` `>= 11.5.1` and Node.js `>= 22.14.0`
+- a GitHub-hosted runner
+- the `id-token: write` permission on the job that publishes
 
 > [!CAUTION]
-> Before publishing, ensure that Trusted Publishing is enabled in npm package settings.\
-> This is a critical security feature that must be configured for successful publishing.
+> Before publishing, [enable it for the package](./release-npm-staged-publishing.md#trusted-publisher).
 >
 > Yes, I forget to do that 😅.
-
-## References
-
-- [Trusted publishing for npm packages](https://docs.npmjs.com/trusted-publishers)
-- [Strengthening npm security: changes to authentication and token management](https://github.blog/changelog/2025-09-29-strengthening-npm-security-important-changes-to-authentication-and-token-management/)
-- [npm trusted publishing with OIDC is generally available](https://github.blog/changelog/2025-07-31-npm-trusted-publishing-with-oidc-is-generally-available/)
