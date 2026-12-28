@@ -20,13 +20,18 @@ features:
     link: /commit-rules
     linkText: Learn more
   - icon: ⚙️
-    title: PNPM and NVM Setup
+    title: pnpm and nvm setup
     # details: NA
     link: /setup-pnpm-nvm
     linkText: Learn more
   - icon: 🚀
-    title: Release
+    title: Changesets
     # details: NA
     link: /release-changesets
+    linkText: Learn more
+  - icon: 📦
+    title: Staged publishing
+    # details: NA
+    link: /release-npm-staged-publishing
     linkText: Learn more
 ---

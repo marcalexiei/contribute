@@ -1,48 +1,47 @@
 # Changesets
 
-## Release Workflow
+Versions and changelogs are managed with [Changesets](https://changesets.dev).
 
-This repository has an automated release workflow.\
-It runs automatically when the CI workflow completes on the `main` branch.
+## Add a changeset
+
+When a pull request changes something for the users of a published package, add a changeset to it:
+
+```shell
+pnpm changeset
+```
+
+1. Select the packages that changed.
+2. Select the version bump: `major` for a breaking change, `minor` for a feature, `patch` for a fix.
+3. Write a short summary: it becomes the changelog entry.
+4. Commit the file created in `.changeset`.
 
 > [!NOTE]
-> When changeset files are present, a PR titled `chore: release` will be opened.\
-> Merging it will trigger the release process, automatically publishing a new version.
+> Some repositories also require the summary to follow the [commit rules](./commit-rules.md):
+> there, `pnpm lint:changesets` checks it.
 
-Some repositories stage the new version instead, and a maintainer approves it on npm:
+## Release a new version
+
+The `Release` workflow runs on every push to `main`:
+
+1. When there are changesets, it opens or updates the `chore: release` pull request,
+   with the new versions and changelogs.
+2. When that pull request is merged, it publishes the new versions to npm,
+   then creates the tags and the GitHub releases.
+
+Some repositories stage the new versions instead, and a maintainer approves them on npm:
 see [Staged publishing](./release-npm-staged-publishing.md).
 
-### Authentication
+## How the workflow is secured
 
-- Uses a GitHub App for authentication
-- Configures git user settings using the GitHub App bot credentials
-- Implements secure token handling
+- A GitHub App opens the release pull request and pushes the tags, instead of a personal token.\
+  The default `GITHUB_TOKEN` is not enough: CI does not run on the pull requests it opens.\
+  [`changesets-action-playground-app`](https://github.com/marcalexiei/changesets-action-playground-app)
+  shows how to set it up.
+- Packages are published with [Trusted publishing](./release-npm-trusted-publishing.md),
+  so there is no npm token to leak.
+- Only one release runs at a time.
 
-For more information about credential handling you can see this repository:
+## References
 
-- <https://github.com/marcalexiei/changesets-action-playground-app>
-
-### Process Steps
-
-1. **Trigger**: Activates when CI workflow completes on `main` branch
-2. **Setup**:
-   - Creates GitHub App token
-   - Configures git user
-   - Checks out code
-   - Installs dependencies
-3. **Release Action**:
-   - Uses [Changesets action](https://github.com/changesets/action) for version management
-   - Either creates a release Pull Request
-   - Or publishes the package to npm
-
-### Security Features
-
-- Specific permissions model
-- Concurrency controls to prevent parallel runs
-- GitHub App authentication instead of personal tokens
-- npm provenance through ID token permissions
-
-### Failure Handling
-
-Includes a separate job that runs if CI fails,
-preventing release execution in case of CI failures.
+- [Changesets](https://changesets.dev)
+- [Changesets action](https://github.com/changesets/action)

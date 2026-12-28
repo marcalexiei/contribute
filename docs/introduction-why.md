@@ -18,7 +18,7 @@ completes successfully.
 <<< @/../.github/workflows/cd.yml#triggers
 
 However, be aware:
-the `CD` workflow will fire whenever `CI` finishes—regardless of success or failure.
+the `CD` workflow will fire whenever `CI` finishes, regardless of success or failure.
 
 To ensure deployments only run on successful `CI`,
 you have to check the `conclusion` property of `github.event.workflow_run`:

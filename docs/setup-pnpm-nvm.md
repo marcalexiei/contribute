@@ -1,32 +1,35 @@
-# PNPM and NVM Setup
+# pnpm and nvm setup
 
 This repository uses:
 
-- `node` via [`nvm`](https://github.com/nvm-sh)
-- `pnpm` as package manager via [`corepack`](https://nodejs.org/api/corepack.html).
-
-::: tip
-If you do not have any of this tool installed follow
-the instructions on their relative site.
-:::
+- `node` via [`nvm`](https://github.com/nvm-sh/nvm)
+- `pnpm` as package manager via [`corepack`](https://github.com/nodejs/corepack)
 
 ---
 
-1. Use project specific Node version (version is located in `.nvmrc` file)
+1. Install `nvm`, following [its instructions](https://github.com/nvm-sh/nvm#installing-and-updating)
+
+2. Install and use the Node.js version of the project (it is in the `.nvmrc` file)
 
    ```shell
-   nvm use
+   nvm install
    ```
 
-2. Install and enable `corepack` (no longer bundled with Node.js from v25)
+3. Install and enable `corepack` (no longer bundled with Node.js from v25)
 
    ```shell
    npm install -g corepack
    corepack enable
    ```
 
-3. Use `pnpm` via `corepack`
+4. Install the `pnpm` version of the project (it is in the `package.json` file)
 
    ```shell
    corepack install
+   ```
+
+5. Install the dependencies
+
+   ```shell
+   pnpm install
    ```
