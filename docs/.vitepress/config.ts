@@ -45,6 +45,10 @@ export default defineConfig({
             text: 'NPM Trusted publishing',
             link: '/release-npm-trusted-publishing',
           },
+          {
+            text: 'NPM Staged publishing',
+            link: '/release-npm-staged-publishing',
+          },
         ],
       },
       { text: 'Attributions', link: '/attributions' },
