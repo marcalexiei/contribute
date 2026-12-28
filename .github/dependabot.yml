@@ -9,7 +9,6 @@ updates:
     groups:
       pages:
         patterns:
-          - 'actions/configure-pages'
           - 'actions/deploy-pages'
           - 'actions/upload-pages-artifact'
     cooldown:
