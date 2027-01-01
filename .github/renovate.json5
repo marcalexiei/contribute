@@ -1,0 +1,28 @@
+{
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+
+  extends: ['github>marcalexiei/configs:renovate-preset.json5'],
+
+  packageRules: [
+    // As pnpm's `minimumReleaseAge`.
+    {
+      matchManagers: ['npm'],
+      matchPackageNames: ['!@marcalexiei/*'],
+      minimumReleaseAge: '2 days',
+    },
+    {
+      matchPackageNames: ['actions/deploy-pages', 'actions/upload-pages-artifact'],
+      groupName: 'pages',
+    },
+    {
+      matchPackageNames: [
+        '@marcalexiei/prettier-config',
+        'cspell',
+        'lefthook',
+        'markdownlint-cli',
+        'prettier',
+      ],
+      groupName: 'dev-code-check',
+    },
+  ],
+}
