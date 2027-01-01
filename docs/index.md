@@ -24,6 +24,11 @@ features:
     # details: NA
     link: /setup-pnpm-nvm
     linkText: Learn more
+  - icon: 🤖
+    title: Renovate and Dependabot
+    # details: NA
+    link: /dependencies-renovate-dependabot
+    linkText: Learn more
   - icon: 🚀
     title: Changesets
     # details: NA
