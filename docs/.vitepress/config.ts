@@ -38,6 +38,15 @@ export default defineConfig({
         items: [{ text: 'pnpm and nvm setup', link: '/setup-pnpm-nvm' }],
       },
       {
+        text: 'Dependencies',
+        items: [
+          {
+            text: 'Renovate and Dependabot',
+            link: '/dependencies-renovate-dependabot',
+          },
+        ],
+      },
+      {
         text: 'Release',
         items: [
           { text: 'Changesets', link: '/release-changesets' },
